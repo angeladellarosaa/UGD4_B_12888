@@ -1,0 +1,73 @@
+@import "tailwindcss"; 
+
+:root { 
+    --background: #1e1b4b; 
+    --foreground: #ffffff; 
+}
+
+@theme inline { 
+    --color-background: var(--background);
+    --color-foreground: var(--foreground); 
+    --font-sans: var(--font-geist-sans); 
+    --font-mono: var(--font-geist-mono); 
+}
+
+body {
+  background: radial-gradient(circle at top, #5b21b6, #1e1b4b 60%, #0f0c29);
+  color: white;
+}
+
+@keyframes floatCard {
+  0%, 100% { transform: scale(1) translateY(0); }
+  50% { transform: scale(1.02) translateY(-4px); }
+}
+
+.animate-float { 
+    animation: floatCard 1s ease-in-out infinite;
+}
+
+@keyframes shimmerFloat {
+  0%, 100% { transform: translateY(0px); }
+  25% { transform: translateY(-5px); }
+  50% { transform: translateY(-8px); }
+  75% { transform: translateY(-5px); }
+}
+
+@keyframes shimmerGradient {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.float-title-shimmer {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px; 
+  font-size: 38px; 
+  font-weight: bold;
+  animation: shimmerFloat 6s ease-in-out infinite;
+}
+
+.float-title-shimmer .float-item {
+  font-size: 38px;
+}
+
+.float-title-shimmer span {
+  background: linear-gradient(90deg, #f1fec6, #d1b74dd7, #e5f3d4);
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: shimmerGradient 3s linear infinite;
+}
+
+@keyframes matchedBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  25% { transform: translateY(-10px) scale(1.05); }
+  50% { transform: translateY(0) scale(1); }
+  75% { transform: translateY(-5px) scale(1.02); }
+}
+
+.animate-matched {
+  animation: matchedBounce 0.8s ease-in-out 1;
+}
